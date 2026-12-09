@@ -33,6 +33,8 @@ export interface HealthInfo {
   groqConfigured: boolean;
   groqModel: string;
   autoApproveThreshold: number;
+  langsmithEnabled: boolean;
+  langsmithProject: string;
 }
 
 async function handleJson<T>(res: Response): Promise<T> {

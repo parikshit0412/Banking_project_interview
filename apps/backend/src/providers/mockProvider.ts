@@ -10,6 +10,7 @@ import type {
   RiskIndicatorInput,
   RiskIndicatorOutput,
 } from '@onboarding/shared';
+import { finishRunTree, startChildRunTree } from '../observability/langsmith.js';
 import {
   ProviderError,
   type AgentReasoningRequest,
@@ -27,6 +28,18 @@ export class MockReasoningProvider implements ReasoningProvider {
   async executeStructured<TInput, TOutput>(
     request: AgentReasoningRequest<TInput, TOutput>
   ): Promise<AgentReasoningResponse<TOutput>> {
+    const llmRun = await startChildRunTree(request.parentRunTree, {
+      name: this.id,
+      runType: 'llm',
+      inputs: request.input,
+      metadata: {
+        ls_provider: 'mock',
+        ls_model_name: 'rule-grounded-v1',
+        agentName: request.agentName,
+        attempt: request.attempt,
+      },
+    });
+
     // Small simulated realistic latency
     await new Promise((resolve) => setTimeout(resolve, 60));
 
@@ -45,17 +58,21 @@ export class MockReasoningProvider implements ReasoningProvider {
         rawOutput = this.evaluateRecommendation(request.input as RecommendationInput);
         break;
       default:
+        await finishRunTree(llmRun, { error: `Unsupported agent: ${String(request.agentName)}` });
         throw new ProviderError('CONFIG_OR_AUTH', `Unsupported agent: ${String(request.agentName)}`, false);
     }
 
     const parsed = request.outputSchema.safeParse(rawOutput);
     if (!parsed.success) {
+      await finishRunTree(llmRun, { error: parsed.error.message });
       throw new ProviderError(
         'SCHEMA_VALIDATION',
         `Mock provider produced invalid schema: ${parsed.error.message}`,
         false
       );
     }
+
+    await finishRunTree(llmRun, { outputs: parsed.data });
 
     return {
       output: parsed.data,

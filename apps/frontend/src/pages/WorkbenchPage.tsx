@@ -188,6 +188,19 @@ export function WorkbenchPage() {
               Groq API Key Ready
             </span>
           )}
+
+          {healthQuery.data && (
+            <span
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] ${
+                healthQuery.data.langsmithEnabled
+                  ? 'border-sky-700/70 bg-sky-950/50 text-sky-300'
+                  : 'border-slate-700 bg-slate-800/70 text-slate-400'
+              }`}
+              title={`LangSmith Project: ${healthQuery.data.langsmithProject}`}
+            >
+              LangSmith: {healthQuery.data.langsmithEnabled ? healthQuery.data.langsmithProject : 'Off'}
+            </span>
+          )}
         </div>
       </header>
 

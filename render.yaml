@@ -23,4 +23,12 @@ services:
         value: "45000"
       - key: AUTO_APPROVE_CONFIDENCE_THRESHOLD
         value: "0.85"
+      - key: LANGSMITH_TRACING
+        value: "false"
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: LANGSMITH_PROJECT
+        value: multi-agent-onboarding-reviewer
+      - key: LANGSMITH_ENDPOINT
+        value: https://api.smith.langchain.com
 

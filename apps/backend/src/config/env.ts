@@ -26,6 +26,10 @@ const EnvSchema = z.object({
   MAX_WORKFLOW_STEPS: z.coerce.number().int().min(4).max(30).default(12),
   WORKFLOW_TIMEOUT_MS: z.coerce.number().int().min(1000).max(180000).default(45000),
   AUTO_APPROVE_CONFIDENCE_THRESHOLD: z.coerce.number().min(0.5).max(1).default(0.85),
+  LANGSMITH_TRACING: z.string().optional().default('false'),
+  LANGSMITH_API_KEY: z.string().optional(),
+  LANGSMITH_PROJECT: z.string().min(1).default('multi-agent-onboarding-reviewer'),
+  LANGSMITH_ENDPOINT: z.string().url().default('https://api.smith.langchain.com'),
 });
 
 export type AppEnv = z.infer<typeof EnvSchema>;
@@ -40,4 +44,11 @@ export function hasValidGroqKey(apiKey = env.GROQ_API_KEY): boolean {
   if (!apiKey) return false;
   const trimmed = apiKey.trim();
   return trimmed.length > 10 && !trimmed.includes('your_groq_api_key');
+}
+
+export function isLangSmithEnabled(): boolean {
+  if (env.NODE_ENV === 'test') return false;
+  const enabledFlag = env.LANGSMITH_TRACING.toLowerCase() === 'true';
+  const key = env.LANGSMITH_API_KEY?.trim() ?? '';
+  return enabledFlag && key.length > 10 && !key.includes('your_langsmith_api_key');
 }

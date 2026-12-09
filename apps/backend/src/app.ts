@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { PrismaClient } from '@prisma/client';
-import { env, hasValidGroqKey } from './config/env.js';
+import { env, hasValidGroqKey, isLangSmithEnabled } from './config/env.js';
 import { createActionsRouter } from './routes/actions.js';
 import { createCasesRouter } from './routes/cases.js';
 import { createRunsRouter } from './routes/runs.js';
@@ -25,6 +25,8 @@ export function createApp(prisma: PrismaClient) {
       groqConfigured: hasValidGroqKey(),
       groqModel: env.GROQ_MODEL,
       autoApproveThreshold: env.AUTO_APPROVE_CONFIDENCE_THRESHOLD,
+      langsmithEnabled: isLangSmithEnabled(),
+      langsmithProject: env.LANGSMITH_PROJECT,
     });
   });
 

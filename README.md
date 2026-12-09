@@ -118,7 +118,8 @@ For **Render**, this repository includes [Dockerfile](Dockerfile) and [render.ya
 
 - **No Direct State Mutation by LLMs**: Agents have zero tool/database write privileges; outputs are strictly advisory JSON validated via Zod.
 - **Prompt Injection Mitigation**: Untrusted case strings (`riskNotes`, `employerOrCompanyName`) are isolated in structured user payloads with explicit system-prompt instructions and strict schema parsing.
-- **PII Log Redaction**: Application log helpers (`redactPiiForLog`) mask document numbers, emails, and phone numbers before stdout logging.
+- **PII Hygiene**: Log redaction helpers (`redactPiiForLog` & `sanitizeForTrace`) mask document numbers, emails, and phone numbers in stdout logs and LangSmith trace payloads.
+- **LangSmith Observability**: Optional hierarchical tracing (`LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`) captures root workflow runs, per-agent stages, Groq LLM token usage/latency, and Autonomy Policy Gate evaluations.
 - **Audit Immutability**: `WorkflowEvent`, `AgentExecution`, and `CaseAction` provide an append-only trace of every hand-off, retry, policy check, and human override.
 
 ---

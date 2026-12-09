@@ -1,4 +1,5 @@
 import Groq from 'groq-sdk';
+import { finishRunTree, startChildRunTree } from '../observability/langsmith.js';
 import {
   ProviderError,
   type AgentReasoningRequest,
@@ -42,7 +43,26 @@ export class GroqReasoningProvider implements ReasoningProvider {
       2
     )}`;
 
+    const llmRun = await startChildRunTree(request.parentRunTree, {
+      name: `groq:${this.model}`,
+      runType: 'llm',
+      inputs: {
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt },
+        ],
+      },
+      metadata: {
+        ls_provider: 'groq',
+        ls_model_name: this.model,
+        ls_temperature: 0.1,
+        agentName: request.agentName,
+        attempt: request.attempt,
+      },
+    });
+
     let rawText = '';
+    let tokenUsage: Record<string, number> | undefined;
     try {
       const completion = await this.client.chat.completions.create({
         model: this.model,
@@ -55,12 +75,21 @@ export class GroqReasoningProvider implements ReasoningProvider {
       });
 
       rawText = completion.choices[0]?.message?.content ?? '';
+      if (completion.usage) {
+        tokenUsage = {
+          input_tokens: completion.usage.prompt_tokens ?? 0,
+          output_tokens: completion.usage.completion_tokens ?? 0,
+          total_tokens: completion.usage.total_tokens ?? 0,
+        };
+      }
     } catch (err: unknown) {
       const status =
         typeof err === 'object' && err !== null && 'status' in err
           ? Number((err as { status?: unknown }).status)
           : undefined;
       const message = err instanceof Error ? err.message : 'Unknown Groq API error';
+
+      await finishRunTree(llmRun, { error: message });
 
       if (status === 401 || status === 403) {
         throw new ProviderError('CONFIG_OR_AUTH', `Groq authentication failed: ${message}`, false);
@@ -75,23 +104,32 @@ export class GroqReasoningProvider implements ReasoningProvider {
     try {
       parsedJson = JSON.parse(rawText);
     } catch {
-      throw new ProviderError(
-        'SCHEMA_VALIDATION',
-        `Groq returned non-JSON output: ${rawText.slice(0, 200)}`,
-        true
-      );
+      const errMsg = `Groq returned non-JSON output: ${rawText.slice(0, 200)}`;
+      await finishRunTree(llmRun, {
+        outputs: { rawText },
+        error: errMsg,
+        metadata: tokenUsage ? { usage_metadata: tokenUsage } : undefined,
+      });
+      throw new ProviderError('SCHEMA_VALIDATION', errMsg, true);
     }
 
     const validated = request.outputSchema.safeParse(parsedJson);
     if (!validated.success) {
-      throw new ProviderError(
-        'SCHEMA_VALIDATION',
-        `Output failed Zod schema validation: ${validated.error.issues
-          .map((i) => `${i.path.join('.') || '<root>'}: ${i.message}`)
-          .join('; ')}`,
-        true
-      );
+      const errMsg = `Output failed Zod schema validation: ${validated.error.issues
+        .map((i) => `${i.path.join('.') || '<root>'}: ${i.message}`)
+        .join('; ')}`;
+      await finishRunTree(llmRun, {
+        outputs: { parsedJson },
+        error: errMsg,
+        metadata: tokenUsage ? { usage_metadata: tokenUsage } : undefined,
+      });
+      throw new ProviderError('SCHEMA_VALIDATION', errMsg, true);
     }
+
+    await finishRunTree(llmRun, {
+      outputs: validated.data,
+      metadata: tokenUsage ? { usage_metadata: tokenUsage } : undefined,
+    });
 
     return {
       output: validated.data,
@@ -100,4 +138,3 @@ export class GroqReasoningProvider implements ReasoningProvider {
     };
   }
 }
-

@@ -1,4 +1,5 @@
 import type { AgentName } from '@onboarding/shared';
+import type { RunTree } from 'langsmith';
 import type { ZodType } from 'zod';
 
 export type ProviderErrorCode =
@@ -30,6 +31,7 @@ export interface AgentReasoningRequest<TInput, TOutput> {
   outputSchema: ZodType<TOutput>;
   attempt: number;
   previousError?: string;
+  parentRunTree?: RunTree | null;
 }
 
 export interface AgentReasoningResponse<TOutput> {
