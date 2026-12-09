@@ -125,15 +125,15 @@ export class WorkflowSupervisor {
     const run = options.preCreatedRunId
       ? await this.prisma.workflowRun.findUniqueOrThrow({ where: { id: options.preCreatedRunId } })
       : await this.prisma.workflowRun.create({
-          data: {
-            caseId: onboardingCase.id,
-            status: 'QUEUED',
-            currentStage: 'INITIALIZING',
-            autonomyMode,
-            providerRequested: options.providerRequested,
-            stepCount: 0,
-          },
-        });
+        data: {
+          caseId: onboardingCase.id,
+          status: 'QUEUED',
+          currentStage: 'INITIALIZING',
+          autonomyMode,
+          providerRequested: options.providerRequested,
+          stepCount: 0,
+        },
+      });
 
     await this.prisma.onboardingCase.update({
       where: { id: onboardingCase.id },
@@ -323,8 +323,7 @@ export class WorkflowSupervisor {
               run.id,
               willRetry ? 'AGENT_RETRYING' : 'AGENT_FAILED',
               agent.name,
-              `${agent.name} attempt ${attempt} failed: ${lastErrorMsg}${
-                willRetry ? ' (retrying...)' : ' (retry budget exhausted)'
+              `${agent.name} attempt ${attempt} failed: ${lastErrorMsg}${willRetry ? ' (retrying...)' : ' (retry budget exhausted)'
               }`
             );
 
@@ -509,8 +508,8 @@ export class WorkflowSupervisor {
       const terminationReason = recFailed
         ? 'RECOMMENDATION_AGENT_FAILED_SAFE_REFER'
         : policyOutcome.shouldAutoExecute
-        ? 'AUTO_EXECUTED_BY_POLICY'
-        : 'AWAITING_HUMAN_DISPOSITION';
+          ? 'AUTO_EXECUTED_BY_POLICY'
+          : 'AWAITING_HUMAN_DISPOSITION';
 
       await this.prisma.workflowRun.update({
         where: { id: run.id },
