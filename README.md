@@ -144,3 +144,5 @@ For **Render**, this repository includes [Dockerfile](Dockerfile) and [render.ya
 - Built with AI coding assistance (Antigravity / Gemini) for scaffolding, TypeScript boilerplate, and test generation.
 - Architectural decisions—specifically the custom TypeScript state-machine orchestrator, staged DAG cross-agent hand-off (`Stage 1 -> Risk -> Recommendation`), strict Zod contract validation, deterministic `AutonomyGate` separation between AI recommendations and executable actions, fault-injection design, and Groq + fallback provider architecture—were designed and verified directly.
 
+#   B a n k i n g _ p r o j e c t _ i n t e r v i e w  
+ 
