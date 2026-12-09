@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model OnboardingCase {
+  id                  String   @id @default(cuid())
+  referenceCode       String   @unique
+  accountType         String
+  autonomyMode        String   @default("HUMAN_APPROVAL_REQUIRED")
+  caseStatus          String   @default("NEW")
+  customerProfile     String
+  identityDetails     String
+  addressDetails      String
+  employmentOrCompany String
+  supportingDocuments String
+  riskIndicators      String
+  simulationFlags     String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  runs    WorkflowRun[]
+  actions CaseAction[]
+}
+
+model WorkflowRun {
+  id                String    @id @default(cuid())
+  caseId            String
+  status            String
+  currentStage      String
+  autonomyMode      String
+  providerRequested String    @default("groq")
+  stepCount         Int       @default(0)
+  terminationReason String?
+  startedAt         DateTime  @default(now())
+  completedAt       DateTime?
+
+  onboardingCase OnboardingCase  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  executions     AgentExecution[]
+  events         WorkflowEvent[]
+  recommendation Recommendation?
+  actions        CaseAction[]
+
+  @@index([caseId])
+}
+
+model AgentExecution {
+  id            String   @id @default(cuid())
+  runId         String
+  agentName     String
+  stepOrder     Int
+  attempt       Int
+  status        String
+  providerUsed  String
+  inputPayload  String
+  outputPayload String?
+  errorMessage  String?
+  latencyMs     Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  run WorkflowRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId])
+}
+
+model WorkflowEvent {
+  id        String   @id @default(cuid())
+  runId     String
+  eventType String
+  actor     String
+  message   String
+  metadata  String?
+  createdAt DateTime @default(now())
+
+  run WorkflowRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId])
+}
+
+model Recommendation {
+  id                   String   @id @default(cuid())
+  runId                String   @unique
+  decision             String
+  confidence           Float
+  summaryRationale     String
+  keyFactors           String
+  evidenceRefs         String
+  recommendedNextSteps String
+  createdAt            DateTime @default(now())
+
+  run     WorkflowRun  @relation(fields: [runId], references: [id], onDelete: Cascade)
+  actions CaseAction[]
+}
+
+model CaseAction {
+  id               String    @id @default(cuid())
+  caseId           String
+  runId            String
+  recommendationId String
+  actionType       String
+  executionMode    String
+  status           String
+  actorType        String
+  actorNote        String?
+  policyChecks     String
+  exceptionReasons String
+  createdAt        DateTime  @default(now())
+  executedAt       DateTime?
+
+  onboardingCase OnboardingCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  run            WorkflowRun    @relation(fields: [runId], references: [id], onDelete: Cascade)
+  recommendation Recommendation @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+  @@index([runId])
+}
+
