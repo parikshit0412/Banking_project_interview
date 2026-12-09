@@ -1,0 +1,119 @@
+*Project* : Multi-Agent Onboarding Case Reviewer
+
+Build a full-stack application where multiple specialised AI agents collaborate to review a synthetic banking onboarding case and produce a consolidated recommendation.
+
+The solution should demonstrate genuine task decomposition, structured collaboration between agents, and a clear path towards progressively autonomous processing.
+
+*Mandatory technology*
+
+* React
+
+* Node.js
+
+* TypeScript for both frontend and backend
+
+* Any relational database, such as PostgreSQL, MySQL, SQLite, or Microsoft SQL Server
+
+* Any agent orchestration framework, or a custom TypeScript implementation
+
+* Any LLM provider or mocked AI implementation
+
+*Functional requirements*
+
+The application should:
+
+* *Allow the user to create, upload, or select a synthetic onboarding case.*
+
+* *Include case information such as: Customer profile, Identity details, Address details, Employment or company information, Supporting document information, Basic risk indicators*
+
+* Implement at least three specialised agents, for example: Document Completeness Agent, Identity Consistency Agent, Risk Indicator Agent, Recommendation Agent
+
+* Assign each agent a clearly defined responsibility.
+
+* Pass structured, typed outputs between agents.
+
+* Use a supervisor or orchestrator to coordinate the workflow.
+
+* Produce a final recommendation, such as:Approve, Reject, Refer for manual reviewExplain the basis of the recommendation.
+
+* Display the execution trace, agent findings, and final outcome.
+
+* Handle agent failure or incomplete output gracefully.
+
+Support at least two autonomy modes:
+
+1. Human approval required
+
+2. Human review only on exception
+
+The candidate should use only synthetic data. No real customer or banking information should be used.
+
+*Engineering expectations*
+
+The implementation should demonstrate:
+
+1. Strong TypeScript usage
+
+2. Clear frontend and backend separation
+
+3. Explicit agent responsibilities
+
+4. Typed contracts between agents
+
+5. Workflow state management
+
+6. Controlled hand-offs between agents
+
+7. Defined termination conditions
+
+8. Failure and retry handling
+
+9. Auditability and explainability
+
+10. Separation between AI recommendations and executable actions
+
+11. A credible design for future progression towards autonomous operation
+
+12. Simply creating multiple functions and calling them “agents” is not sufficient. Each agent should have a defined goal, input, output, and role within the workflow.
+
+*Submission:*
+
+At the end of the session, the candidate must provide access to the repository containing:
+
+* Complete source code
+
+* Setup instructions
+
+* .env.example
+
+* Synthetic sample onboarding data
+
+* Database schema or seed script, where applicable
+
+A brief README covering:
+
+* Architecture
+
+* Agent responsibilities
+
+* Workflow and orchestration approach
+
+* Assumptions
+
+* Completed functionality
+
+* Known limitations
+
+* Security considerations
+
+* How the solution would be productionised
+
+* How autonomy could be increased safely over time
+
+* At least one meaningful automated test
+
+* Clear commit history
+
+The candidate should also disclose which AI development tools were used and briefly explain which architectural and implementation decisions were made personally.
+
+*Please ensure the candidate shares their screen throughout the exercise and creates the repository at the beginning of the session.
