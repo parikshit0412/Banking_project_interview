@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: onboarding-case-reviewer
+    ports:
+      - "${PORT:-4000}:${PORT:-4000}"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-4000}
+      DATABASE_URL: file:/app/data/dev.db
+    volumes:
+      - onboarding_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  onboarding_data:
+

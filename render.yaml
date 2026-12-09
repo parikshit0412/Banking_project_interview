@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: multi-agent-onboarding-reviewer
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        value: file:/app/data/dev.db
+      - key: MAX_AGENT_RETRIES
+        value: "2"
+      - key: MAX_WORKFLOW_STEPS
+        value: "12"
+      - key: WORKFLOW_TIMEOUT_MS
+        value: "45000"
+      - key: AUTO_APPROVE_CONFIDENCE_THRESHOLD
+        value: "0.85"
+

@@ -88,6 +88,21 @@ npm run dev:frontend
 - Frontend Workbench: `http://localhost:5173`
 - Sample upload JSON: `samples/synthetic_case_upload.json`
 
+### Docker & Render Deployment
+
+Run the full production bundle (Express API + built React UI + SQLite with persistent volume) in Docker:
+
+```bash
+docker compose up --build -d
+```
+
+Then open `http://localhost:4000` (health check: `http://localhost:4000/api/health`).
+
+For **Render**, this repository includes [Dockerfile](Dockerfile) and [render.yaml](render.yaml):
+1. Push the repo to GitHub and create a **Web Service** (or Blueprint) on Render using the Docker runtime.
+2. Set `GROQ_API_KEY` in Render's Environment Variables.
+3. Render injects `$PORT` automatically; `docker-entrypoint.mjs` pushes the Prisma schema, seeds the 6 synthetic cases idempotently, and starts the unified server.
+
 ---
 
 ## 5. Assumptions & Known Limitations
