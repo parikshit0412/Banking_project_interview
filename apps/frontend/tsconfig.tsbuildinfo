@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/components/agentfindingspanel.tsx","./src/components/auditlogdrawer.tsx","./src/components/caseformmodal.tsx","./src/components/caselist.tsx","./src/components/executiontrace.tsx","./src/components/recommendationcard.tsx","./src/pages/workbenchpage.tsx"],"version":"5.9.3"}
