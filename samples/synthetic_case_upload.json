@@ -1,0 +1,83 @@
+{
+  "referenceCode": "SYNTH-UPLOAD-99",
+  "autonomyMode": "HUMAN_REVIEW_ON_EXCEPTION",
+  "customerProfile": {
+    "fullName": "Nadia Al-Mansoor",
+    "dateOfBirth": "1988-06-21",
+    "nationality": "United Kingdom",
+    "residencyCountry": "United Kingdom",
+    "customerType": "INDIVIDUAL",
+    "accountType": "SAVINGS",
+    "expectedMonthlyVolumeUsd": 3800,
+    "email": "nadia.mansoor@synthetic-example.test",
+    "phone": "+44-7700-900321"
+  },
+  "identityDetails": {
+    "documentType": "PASSPORT",
+    "documentNumber": "SYNTH-UK-993812",
+    "issuingCountry": "United Kingdom",
+    "issueDate": "2023-05-01",
+    "expiryDate": "2033-05-01",
+    "fullNameOnDocument": "Nadia Al-Mansoor",
+    "dobOnDocument": "1988-06-21",
+    "taxIdProvided": true,
+    "taxResidencyCountry": "United Kingdom"
+  },
+  "addressDetails": {
+    "street": "27 Victoria Park Road",
+    "city": "Edinburgh",
+    "postalCode": "EH6 5AA",
+    "country": "United Kingdom",
+    "residencyMonths": 36,
+    "proofOfAddressType": "UTILITY_BILL",
+    "proofOfAddressDate": "2026-11-10"
+  },
+  "employmentOrCompany": {
+    "employmentStatus": "EMPLOYED",
+    "employerOrCompanyName": "Caledonian BioLabs Ltd",
+    "industrySector": "Biotechnology",
+    "annualIncomeOrTurnoverUsd": 96000,
+    "sourceOfFunds": "Monthly salary",
+    "companyRegistrationNumber": null,
+    "countryOfIncorporation": null
+  },
+  "supportingDocuments": [
+    {
+      "id": "DOC-U01",
+      "type": "GOVERNMENT_ID",
+      "filename": "nadia_passport_synth.pdf",
+      "status": "PROVIDED",
+      "issuedDate": "2023-05-01",
+      "expiryDate": "2033-05-01",
+      "verifiedByUploadMetadata": true
+    },
+    {
+      "id": "DOC-U02",
+      "type": "PROOF_OF_ADDRESS",
+      "filename": "nadia_utility_nov2026.pdf",
+      "status": "PROVIDED",
+      "issuedDate": "2026-11-10",
+      "expiryDate": null,
+      "verifiedByUploadMetadata": true
+    },
+    {
+      "id": "DOC-U03",
+      "type": "PROOF_OF_INCOME",
+      "filename": "nadia_payslip_nov2026.pdf",
+      "status": "PROVIDED",
+      "issuedDate": "2026-11-28",
+      "expiryDate": null,
+      "verifiedByUploadMetadata": true
+    }
+  ],
+  "riskIndicators": {
+    "pepFlag": false,
+    "sanctionsHitFlag": false,
+    "adverseMediaFlag": false,
+    "highRiskJurisdictionFlag": false,
+    "cashIntensiveBusinessFlag": false,
+    "priorRejectionFlag": false,
+    "riskNotes": "Clean synthetic upload case."
+  }
+}
+
