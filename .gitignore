@@ -8,6 +8,7 @@ build/
 *.db-shm
 .DS_Store
 coverage/
+*.tsbuildinfo
 apps/backend/prisma/*.db
 apps/backend/prisma/*.db-journal
 
